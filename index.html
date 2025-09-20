@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy First Anniversary My Love</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Leckerli+One&family=Sarina&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            color: #4a2c2c;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            position: relative;
+            min-height: 600px;
+        }
+        
+        .page {
+            padding: 40px;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            min-height: 600px;
+            opacity: 0;
+            transition: opacity 1.5s ease;
+        }
+        
+        .active {
+            display: flex;
+            opacity: 1;
+        }
+        
+        /* Page 1 Styles */
+        #page1 header {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(to right, #ff758c, #ff7eb3);
+            color: white;
+            position: relative;
+            width: 100%;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            font-family: 'Sarina', cursive;
+        }
+        
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: #ff758c;
+            text-align: center;
+            font-family: 'Sarina', cursive;
+        }
+        
+        .landminee {
+            color: #800020; /* Dark cherry red */
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Page 2 Styles - Red theme with pink text */
+        #page2 {
+            background: linear-gradient(to bottom, #d32f2f, #b71c1c);
+            color: #ffc1cc; /* Light pink text */
+        }
+        
+        #page2 header {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(to right, #b71c1c, #d32f2f);
+            color: #ffc1cc;
+            position: relative;
+            width: 100%;
+            border-radius: 15px;
+        }
+        
+        #page2 h2 {
+            color: #ffc1cc;
+            font-family: 'Sarina', cursive;
+        }
+        
+        #page2 .letter {
+            background: rgba(179, 0, 0, 0.7);
+            color: #ffc1cc;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            line-height: 1.8;
+            width: 100%;
+            font-family: 'Leckerli One', cursive;
+            font-size: 1.1rem;
+        }
+        
+        #page2 .letter h3 {
+            color: #ff9eb5;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            font-family: 'Sarina', cursive;
+        }
+        
+        #page2 .btn {
+            background: linear-gradient(to right, #ff9eb5, #ffc1cc);
+            color: #b71c1c;
+            font-family: 'Sarina', cursive;
+        }
+        
+        /* Page 3 Styles - Love counter */
+        #page3 {
+            background: linear-gradient(to bottom, #e6e6fa, #d8bfd8);
+            color: #8a2be2;
+            text-align: center;
+            justify-content: center;
+        }
+        
+        #page3 header {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(to right, #9370db, #8a2be2);
+            color: white;
+            position: relative;
+            width: 100%;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        
+        #page3 h2 {
+            color: white;
+            font-family: 'Sarina', cursive;
+        }
+        
+        .love-counter {
+            font-family: 'Leckerli One', cursive;
+            font-size: 3rem;
+            margin: 20px 0;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        
+        .love-text {
+            font-size: 2.5rem;
+            color: #ff4081;
+            margin-bottom: 10px;
+        }
+        
+        .love-number {
+            font-size: 4rem;
+            color: #d32f2f;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .final-message {
+            font-family: 'Sarina', cursive;
+            font-size: 3.5rem;
+            color: #ff4081;
+            text-align: center;
+            margin: 40px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            animation: pulse 2s infinite;
+        }
+        
+        #page3 .btn {
+            background: linear-gradient(to right, #9370db, #8a2be2);
+            color: white;
+            font-family: 'Sarina', cursive;
+            margin-top: 40px;
+        }
+        
+        .hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+        
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.7);
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .btn {
+            background: linear-gradient(to right, #ff758c, #ff7eb3);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            margin-top: 30px;
+            font-family: 'Sarina', cursive;
+        }
+        
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .letter {
+            background: #fffafb;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            line-height: 1.8;
+            width: 100%;
+        }
+        
+        .letter h3 {
+            color: #ff758c;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            font-family: 'Sarina', cursive;
+        }
+        
+        .kiss-animation {
+            position: fixed;
+            font-size: 4rem;
+            color: #ff4081;
+            pointer-events: none;
+            z-index: 1000;
+            animation: kiss 3s ease-in-out forwards;
+        }
+        
+        .signature {
+            text-align: right;
+            font-style: italic;
+            margin-top: 20px;
+            font-weight: 600;
+            color: #ff758c;
+            font-family: 'Leckerli One', cursive;
+        }
+        
+        #page2 .signature {
+            color: #ff9eb5;
+        }
+        
+        .heart-entrance {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.95);
+            z-index: 2000;
+            animation: fadeOut 2s ease-in-out forwards;
+            animation-delay: 1.5s;
+        }
+        
+        .big-heart {
+            font-size: 10rem;
+            color: #ff4081;
+            animation: pulse 1.5s ease-in-out infinite;
+            text-shadow: 0 0 20px rgba(255, 64, 129, 0.6);
+        }
+        
+        /* Flower bouquet animation */
+        .flower-bouquet {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1500;
+            pointer-events: none;
+            opacity: 0;
+            animation: fadeInOut 4s ease-in-out forwards;
+        }
+        
+        .flower {
+            position: absolute;
+            font-size: 3rem;
+            animation: floatFlower 6s ease-in-out infinite;
+        }
+        
+        .heart-emoji {
+            display: inline-block;
+            animation: pulse 2s infinite;
+            margin: 0 5px;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes kiss {
+            0% {
+                transform: translateY(0) scale(0.5);
+                opacity: 0;
+            }
+            50% {
+                transform: translateY(-100px) scale(1.5);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-200px) scale(1);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                text-shadow: 0 0 20px rgba(255, 64, 129, 0.6);
+            }
+            50% {
+                transform: scale(1.2);
+                text-shadow: 0 0 30px rgba(255, 64, 129, 0.8);
+            }
+            100% {
+                transform: scale(1);
+                text-shadow: 0 0 20px rgba(255, 64, 129, 0.6);
+            }
+        }
+        
+        @keyframes fadeOut {
+            0% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+        
+        @keyframes fadeInOut {
+            0% {
+                opacity: 0;
+            }
+            20% {
+                opacity: 1;
+            }
+            80% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+        
+        @keyframes floatFlower {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(10deg);
+            }
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            h2 {
+                font-size: 1.8rem;
+            }
+            .love-counter {
+                font-size: 2rem;
+            }
+            .love-text {
+                font-size: 1.8rem;
+            }
+            .love-number {
+                font-size: 2.5rem;
+            }
+            .final-message {
+                font-size: 2.2rem;
+            }
+            .big-heart {
+                font-size: 6rem;
+            }
+            #page2 .letter {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Heart entrance animation -->
+    <div class="heart-entrance">
+        <div class="big-heart">💖</div>
+    </div>
+    
+    <!-- Flower bouquet animation (initially hidden) -->
+    <div class="flower-bouquet" id="flowerBouquet">
+        <div class="flower" style="top: 30%; left: 20%; animation-delay: 0s;">💐</div>
+        <div class="flower" style="top: 40%; left: 80%; animation-delay: 0.5s;">🌹</div>
+        <div class="flower" style="top: 60%; left: 10%; animation-delay: 1s;">🌸</div>
+        <div class="flower" style="top: 20%; left: 50%; animation-delay: 1.5s;">💮</div>
+        <div class="flower" style="top: 70%; left: 70%; animation-delay: 2s;">🌺</div>
+        <div class="flower" style="top: 50%; left: 40%; animation-delay: 2.5s;">🥀</div>
+    </div>
+    
+    <div class="container">
+        <!-- Page 1 -->
+        <div class="page active" id="page1">
+            <header>
+                <h1>Happy First Anniversary 💝</h1>
+                <h2><span class="landminee">MADAM JII aka my little LANDMINEE 💗</span></h2>
+                <div class="hearts" id="hearts1"></div>
+            </header>
+            
+            <div style="text-align: center; padding: 40px 20px;">
+                <p style="font-size: 1.5rem; margin-bottom: 30px; font-family: 'Sarina', cursive;">
+                    Today marks a very special day in our journey together 💞
+                </p>
+                <button class="btn" onclick="showPage(2)">
+                    Click for Love Letter 💌 <i class="fas fa-heart"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Page 2 -->
+        <div class="page" id="page2">
+            <header>
+                <h2>My Love Letters 💖</h2>
+                <div class="hearts" id="hearts2"></div>
+            </header>
+            
+            <div class="letter">
+                <h3>Hieeee babee 💕</h3>
+                <p>Can't believe we have completed 1 year togetherrr 💗, this one year with you was the besttt year of my life 💝, so muchh luckyy i am to be with you 💞, and i wish to be with you till that 1 becomes >.<1nfinity>.< causeee i want you bad 💖, i mean so fuckinggg badd 💕, and i love you and a request (please keep giving me kissess when you see me) i am down badd for that shitt cauzz i am yourr smoll croc 💗, your babyy hainaa and muwahh to you mommy 💋, remember 1nfinity&lt;3 💘</p>
+            </div>
+            
+            <div class="letter">
+                <h3>Hey darling 💝</h3>
+                <p>Happy anniversary my love 💖. Today we have completed one year of most beautiful journey together and i can't express how much it meant and how much happy i am 💕.</p>
+                <p>This past year with you has been the happiest of my life 💗. Every moment from our ottle laughs to our long conversation has become a memory and that's is a treasure for a man like me and i know we had some little not so little our troubles but we fought them together and i wish we will always and i love you my queen 💝.</p>
+                <p>I adore you 💞, and you are the one who inspires me 💖, comforts me 💗 and makes me feel complete 💕.</p>
+                <p>I love you more than words could ever fully capture and i know with each passing day our lovee becomes more and more strongerrrr 💘.</p>
+                <p>Thank you for being you 💝, for being my chotuu billi 💖, my sexywitch 💗, my meowitchh 💕, my pixieee 💞, my queen 💘, my baby 💝, my darling 💖, my honeypie 💗, my shona 💕 and you are my everything babe 💞 💖</p>
+                <p>I love you 💗. I love your smile(smile to diee for and i did) 💝. I love you boobies (yesss i am pervert but i adore them muwahhh to both of you) 💖. I love you, you are perfect babe 💗.</p>
+                <p>Can't wait to get you all alone uugghhhh and give you small small reminders of how much i love youu 💕. And personally i just wanna have sex and do naughty stuffs together uggghhhhh but we haveee to waitttt okayyy, okay baby 💝.</p>
+                <p>And sorry for being a bitch sometimes and thank you for being the man when i am a bitch 💖. I will keep expressing T___T 💗</p>
+                <p>So, hello my special one 💕, we made memories and trust me there are countless memories we have madee but more yet to comee 💞.</p>
+                <p class="signature">With all my love 💖 (did i tell you i love that juicy assss of yours) 💝<br>Ishu yadav (pineapple) 💗</p>
+            </div>
+            
+            <button class="btn" onclick="showPage(3)">
+                How Much I Love You 💞 <i class="fas fa-heart"></i>
+            </button>
+        </div>
+        
+        <!-- Page 3 - Love Counter -->
+        <div class="page" id="page3">
+            <header>
+                <h2>How Much I Love You 💖</h2>
+                <div class="hearts" id="hearts3"></div>
+            </header>
+            
+            <div class="love-counter">
+                <div class="love-text" id="loveText">I love you</div>
+                <div class="love-number" id="loveNumber">1</div>
+                <div class="love-text">times</div>
+            </div>
+            
+            <div class="final-message" id="finalMessage" style="display: none;">
+                More than the universe! 💫🌌
+            </div>
+            
+            <button class="btn" onclick="sendKiss()">
+                Click to get a telepathically kiss from your gadha 💋 <i class="fas fa-kiss"></i>
+            </button>
+        </div>
+    </div>
+    
+    <script>
+        // Show specific page and hide others
+        function showPage(pageNumber) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById('page' + pageNumber).classList.add('active');
+            
+            // Show flower animation when page 2 is opened
+            if (pageNumber === 2) {
+                const flowerBouquet = document.getElementById('flowerBouquet');
+                flowerBouquet.style.animation = 'none';
+                setTimeout(() => {
+                    flowerBouquet.style.animation = 'fadeInOut 4s ease-in-out forwards';
+                }, 10);
+            }
+            
+            // Start love counter when page 3 is opened
+            if (pageNumber === 3) {
+                startLoveCounter();
+            }
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+        
+        // Create floating hearts with emojis
+        function createHearts() {
+            const heartsContainers = ['hearts1', 'hearts2', 'hearts3'];
+            const heartEmojis = ['💕', '💖', '💗', '💘', '💝', '💞'];
+            
+            heartsContainers.forEach(containerId => {
+                const heartsContainer = document.getElementById(containerId);
+                for (let i = 0; i < 25; i++) {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart');
+                    heart.innerHTML = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.top = Math.random() * 100 + '%';
+                    heart.style.animationDelay = Math.random() * 5 + 's';
+                    heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+                    heartsContainer.appendChild(heart);
+                }
+            });
+        }
+        
+        // Send kiss animation
+        function sendKiss() {
+            const kiss = document.createElement('div');
+            kiss.classList.add('kiss-animation');
+            kiss.innerHTML = 'MUWAHHH! 😘💋';
+            kiss.style.left = '50%';
+            kiss.style.top = '50%';
+            document.body.appendChild(kiss);
+            
+            // Remove after animation completes
+            setTimeout(() => {
+                kiss.remove();
+            }, 3000);
+        }
+        
+        // Love counter function with exponential growth (multiplying by 5)
+        function startLoveCounter() {
+            const loveNumber = document.getElementById('loveNumber');
+            const loveText = document.getElementById('loveText');
+            const finalMessage = document.getElementById('finalMessage');
+            let count = 1;
+            let speed = 100; // Initial speed in ms
+            
+            function updateCounter() {
+                loveNumber.textContent = count.toLocaleString();
+                
+                if (count < 25) {
+                    speed = 100;
+                } else if (count < 100) {
+                    speed = 90;
+                } else if (count < 500) {
+                    speed = 80;
+                } else if (count < 3125) {
+                    speed = 70;
+                } else if (count < 15625) {
+                    speed = 60;
+                } else if (count < 125000) {
+                    speed = 50;
+                } else if (count < 1999925) {
+                    speed = 40;
+                } else if (count < 199999999) {
+                    speed = 30;
+                } else if (count < 199999999999) {
+                    speed = 20;
+                } else if (count < 999999999999999) {
+                    speed = 10;
+                } else if (count < 999999999999999999) {
+                    speed = 5;
+                } else if (count < 999999999999999999999999999999) {
+                    speed = 1;
+                } else {
+                    // Show final message and stop counter
+                    loveNumber.style.display = 'none';
+                    loveText.style.display = 'none';
+                    finalMessage.style.display = 'block';
+                    return;
+                }
+                
+                count *= 5;
+                setTimeout(updateCounter, speed);
+            }
+            
+            updateCounter();
+        }
+        
+        // Initialize the page
+        window.onload = function() {
+            createHearts();
+            
+            // Add some extra big hearts for the entrance effect
+            const heartEntrance = document.querySelector('.heart-entrance');
+            const heartEmojis = ['💕', '💖', '💗', '💘', '💝', '💞'];
+            for (let i = 0; i < 15; i++) {
+                const bigHeart = document.createElement('div');
+                bigHeart.classList.add('big-heart');
+                bigHeart.innerHTML = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+                bigHeart.style.position = 'absolute';
+                bigHeart.style.left = Math.random() * 100 + '%';
+                bigHeart.style.top = Math.random() * 100 + '%';
+                bigHeart.style.fontSize = (Math.random() * 5 + 3) + 'rem';
+                bigHeart.style.opacity = '0.7';
+                bigHeart.style.animation = `pulse ${Math.random() * 2 + 1}s ease-in-out infinite`;
+                bigHeart.style.animationDelay = Math.random() * 1 + 's';
+                heartEntrance.appendChild(bigHeart);
+            }
+            
+            // Add heart emojis to various text elements
+            const elementsToAddHearts = document.querySelectorAll('h1, h2, h3, .btn, .signature');
+            const heartVariations = [' 💕', ' 💖', ' 💗', ' 💘', ' 💝', ' 💞'];
+            
+            elementsToAddHearts.forEach(el => {
+                if (!el.innerHTML.includes('💕') && !el.innerHTML.includes('💖') && 
+                    !el.innerHTML.includes('💗') && !el.innerHTML.includes('💘') &&
+                    !el.innerHTML.includes('💝') && !el.innerHTML.includes('💞')) {
+                    el.innerHTML += heartVariations[Math.floor(Math.random() * heartVariations.length)];
+                }
+            });
+        };
+    </script>
+</body>
+</html>
